@@ -34,7 +34,7 @@ Jump to [sensor accuracy](http://127.0.0.1:4180/lab/#technical) to change the in
 To run just the calculator checks after installing the dependencies above, use the following command from the parent directory.
 
 ```sh
-npm --prefix Front-Facing-Website test -- tests/lab.spec.js
+npm --prefix Front-Facing-Website test -- tests/lab.spec.js tests/economics.spec.js
 ```
 
 ## The driver

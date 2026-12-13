@@ -9,7 +9,8 @@ The first check is simple. Open [level two](https://theory-parking.web.app/?leve
 | Component | What the tests exercise | Workflow |
 | --- | --- | --- |
 | Product tour | Film playback, screenshots, keyboard navigation, deep links, team credits, phone and desktop layouts | [Browser tests](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml) |
-| Sensor lab | Exhaustive short sequences, measurement boundaries, probability bounds, deadline timing, keyboard operation and reset | [Calculator checks](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/lab.spec.js) |
+| Parking economics | Whole visits, lost time, collection assumptions, vacancy delays and map targets | [Checks against simulated arrivals](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/economics.spec.js) |
+| Sensor accuracy | Exhaustive short sequences, measurement boundaries, probability bounds, deadline timing, keyboard operation and reset | [Calculator checks](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/lab.spec.js) |
 | Enforcement | Status, time labels, queue, focus recovery, filters, layout and access to the selected space | [Console checks](https://github.com/raedamco/Software/actions/workflows/check.yml) |
 | Operations | Garage and level changes, occupancy totals, sensor replacement, CSV contents and reset | [Dashboard checks](https://github.com/raedamco/Admin-Website/actions/workflows/check.yml) |
 | Driver and API | Native builds, garage selection, floor counts, saved visits, time and money, emulated authentication, session isolation and simultaneous checkout | [Driver and services](https://github.com/raedamco/Apps/actions/workflows/checks.yml) |
