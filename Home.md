@@ -1,33 +1,33 @@
 # Raedam · Parking, space by space
 
-**A garage has ten open spaces. Which ten?** Raedam was a Portland startup building a way to answer that question. An ultrasonic sensor could tell when a car pulled in. A driver could start a session on a phone. Garage staff could see where the two didn’t line up.
+**A garage has ten open spaces. Which ten?** Raedam was a Portland startup building a way to answer that question. A sensor could report whether a car was present, a driver could start a parking session, and garage staff could see where those two records disagreed.
 
-[**Explore Raedam**](https://raedam-front-facing-website.web.app/) · [Try enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/) · [Read the wiki](https://github.com/raedamco/Front-Facing-Website/wiki)
+[**Explore the project**](https://raedam-front-facing-website.web.app/) · [Try the sensor lab](https://raedam-front-facing-website.web.app/lab/) · [Open enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/)
 
-[![A car arrives, the driver starts a session, and garage staff review the floor plan](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
+[![A tour of the sensor lab, driver app, parking review and facility operations](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch the 45-second product tour](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md)
+**[Watch the 45-second film](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md)
 
-The film combines a sensor replay, the SwiftUI driver app and both browser dashboards. These rebuilt prototypes use simulated visits. You can explore the garage without an account.
+Photographs of a Rolls-Royce Phantom VIII set the scene. The screen recordings show the sensor calculator, the running driver app and the two browser dashboards. The visits, sensor inputs and garage records are simulated.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| [![A car shortens the echo](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) | [![B12 on an iPhone](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![A sensor health check](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) |
-| **[Detect](https://github.com/raedamco/Firmware)** · A car pulls in. The echo returns eight milliseconds sooner. | **[Park](https://github.com/raedamco/Apps)** · The driver checks B12 and starts the meter at $2 an hour. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires, but the space is still occupied. | **[Maintain](https://github.com/raedamco/Admin-Website)** · A manager finds the two sensors with low batteries. |
+| [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) | [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![A sensor health check](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) |
+| **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. | **[Park](https://github.com/raedamco/Apps)** · The driver checks B12 and starts the meter at $2 an hour. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Maintain](https://github.com/raedamco/Admin-Website)** · A manager finds sensors with low batteries. |
 
-## Try a review
+## Try two experiments
 
-1. Open [B12](https://theory-parking.web.app/?space=B12) to see a car with a valid session.
-2. Compare [B14](https://theory-parking.web.app/?space=B14), where the session expired 18 minutes ago. Mark the space reviewed. The queue gets shorter while the occupancy stays the same.
-3. Open [the occupancy chart](https://theory-parking.web.app/?view=occupancy) and find the busiest hour.
+**Change the scan interval.** Open the [sensor lab](https://raedam-front-facing-website.web.app/lab/) and leave the deadline at 1.5 seconds. Change the interval from 250 ms to 750 ms. The third scan can no longer reliably fit in the window. Try the light sensor and paired inputs to see how changing the signal changes the estimated risk.
 
-The garage and sessions are simulated. The public console never issues a citation or charges a card.
+**Check the floor.** Compare [B12](https://theory-parking.web.app/?space=B12), where the driver has time left, with [B14](https://theory-parking.web.app/?space=B14), where the session expired 18 minutes ago. Mark B14 reviewed. The queue gets shorter and the occupancy stays the same. No action charges a card or issues a citation.
 
 ## Go deeper
 
 | Guide | What you can learn |
 | --- | --- |
-| [Architecture](Architecture) | Trace an echo, a parking session and a review through the system. |
-| [Provisioning](Provisioning) | Run all five repositories locally and understand what belongs on Hosting. |
-| [Verification](Verification) | Reproduce the checks and see which parts still require hardware. |
+| [Architecture](Architecture) | Trace a reading, a parking session and a staff review. |
+| [Sensor mathematics](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) | Work through thresholds, noise, repeated errors and missed arrivals. |
+| [Arduino guide](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) · [Board matrix](https://github.com/raedamco/Firmware/blob/master/docs/boards.md) | Choose an example, check board coverage and try a replay. |
+| [Provisioning](Provisioning) | Run the five repositories locally and understand what belongs on Hosting. |
+| [Verification](Verification) | Reproduce the checks and see which parts still need a physical test. |
 | [Origins](Origins) | Meet the original team and read Portland State’s contemporary coverage. |

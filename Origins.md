@@ -14,4 +14,8 @@ Omar Waked was a civil engineering student at Portland State when a long search 
 | Austin McKee | Software development |
 | Ryan Dean Kirkpatrick | Software development |
 
-The [product tour](https://raedam-front-facing-website.web.app/) presents a contemporary rebuild of those ideas. The Riverplace facility, visits and readings are demonstration data. The original reporting describes a venture in development.
+## The reconstruction
+
+The [45-second film](https://raedam-front-facing-website.web.app/media/raedam.mp4) opens a window onto the product the team envisioned. Photographs of a Rolls-Royce Phantom VIII provide vehicle context. The screen recordings show the rebuilt [sensor lab](https://raedam-front-facing-website.web.app/lab/), driver app and garage dashboards. Riverplace, its parking sessions and the sensor readings are fictional. The photographs do not document a sensor trial.
+
+The historical accounts above describe the original venture. The [Arduino sketches](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) and [failure model](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) belong to the contemporary reconstruction. [Verification](Verification) explains the evidence behind them.

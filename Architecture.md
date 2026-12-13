@@ -1,27 +1,45 @@
 # What does a parking sensor actually tell us?
 
-**A shorter echo can tell us that something occupies a space. It cannot tell us who parked there or who paid.** Raedam treated those as separate observations and put them side by side for the people running a garage.
+**An echo can tell us something is in a space. It cannot tell us who parked there or who paid.** Raedam treated those as separate observations and put them side by side for the people running a garage.
 
-[![From an empty stall to a car and back](https://raw.githubusercontent.com/raedamco/Firmware/master/docs/sensor.gif)](https://raedam-front-facing-website.web.app/media/sensor.mp4)
+[Open the sensor lab](https://raedam-front-facing-website.web.app/lab/) · [Explore the Arduino sketches](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) · [Read the derivation](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md)
 
-## Follow four readings
+## From one vote to a confirmed state
 
-In the [sensor replay](https://github.com/raedamco/Firmware/blob/master/Server/demo.js), an eight-byte packet carries a sensor identifier and an echo time. The receiver divides the sound’s round-trip distance by two. For this bench scenario, a surface within 100 cm counts as occupied.
+The [portable classifier](https://github.com/raedamco/Firmware/blob/master/src/RaedamParking.h) turns a sensor reading into one of four votes. An open or occupied vote can confirm a change. A hold vote keeps the previous state. Invalid evidence means the reading cannot be used. Both hold and invalid interrupt a pending streak.
 
-| Echo | Distance | What the receiver records |
-|---:|---:|---|
-| 12,000 µs | 205.8 cm | The floor is visible. Start an open interval. |
-| 4,000 µs | 68.6 cm | A roof is closer. Start an occupied interval. |
-| 4,100 µs | 70.3 cm | The car is still there. Extend the existing interval. |
-| 12,000 µs | 205.8 cm | The car has left. Start the next open interval. |
+| Input | How a vote is formed |
+| --- | --- |
+| Ultrasonic | Convert echo time to distance. The example votes occupied at 2–100 cm and open at 110–400 cm. |
+| Light | Compare the reading with two calibrated references. With empty at 800 and covered at 300, 500 or less votes occupied and 600 or more votes open within the 10-bit range. |
+| Digital | A switch or beam reports the configured active level. The signal must remain active during occupancy. |
+| Ultrasonic and light | Matching valid votes pass through. A conflict or a failed reading counts as invalid. |
+| Optical time of flight | The short-range bench example votes occupied at 3–35 cm and open at 45–100 cm. |
 
-Four observations become three intervals. The receiver ignores stale arrivals. The [engineering guide](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) shows the packet bytes, the sampling rules and the distinction between an interval count and elapsed time.
+By default, three matching readings confirm a change. Three invalid readings in succession or at least five seconds since the last valid reading lead to **unknown**. Unknown does not release the space.
+
+At 250 ms between scans, a car can arrive just before a scan or just after one. Even perfect evidence takes 500–750 ms to confirm. The [calculator](https://raedam-front-facing-website.web.app/lab/) includes that arrival phase, plus adjustable noise, bias, losses and persistence. It treats an hour of false indications separately from the chance of missing an arrival by a deadline.
+
+## Two paths into the receiver
+
+The newer [serial bridge](https://github.com/raedamco/Firmware/blob/master/Server/serial.js) accepts a filtered state line such as `R1,260,LIGHT,OCCUPIED`. A lost stream can report `UNKNOWN` without inventing a distance.
+
+The older ESP32 path sends unfiltered echo data. The [local UDP replay](https://github.com/raedamco/Firmware/blob/master/Server/demo.js) demonstrates that format using stall 260. Its receiver applies a single 100 cm threshold. This path has different timing and confirmation rules from the portable sketches.
+
+| Echo | Distance | Receiver action |
+| ---: | ---: | --- |
+| 12,000 µs | 205.8 cm | Start an open interval. |
+| 4,000 µs | 68.6 cm | Start an occupied interval. |
+| 4,100 µs | 70.3 cm | Extend the occupied interval. |
+| 12,000 µs | 205.8 cm | Start the next open interval. |
+
+Successive observations with the same state and source can extend an interval. The receiver timestamps arrivals because the binary packet lacks a clock. The [engineering guide](https://github.com/raedamco/Firmware/blob/master/docs/engineering.md) shows the bytes and explains why counting intervals differs from measuring elapsed time.
 
 ## Start a visit
 
 [![A driver starts parking, advances the clock and gets a receipt](https://raw.githubusercontent.com/raedamco/Apps/master/docs/driver.gif)](https://raedam-front-facing-website.web.app/media/driver.mp4)
 
-The [native meter](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) derives elapsed time from a start time. At 200 cents per hour, 2,700 seconds costs 150 cents. A separate [local service](https://github.com/raedamco/Apps/tree/master/Server) tests client identity, server pricing and concurrent checkout with Firebase emulators.
+The [native meter](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) derives elapsed time from a start time. At 200 cents per hour, 2,700 seconds costs 150 cents. A separate [local service](https://github.com/raedamco/Apps/tree/master/Server) tests identity, pricing and concurrent checkout with Firebase emulators.
 
 ## Reconcile the two signals
 
@@ -32,8 +50,8 @@ The [native meter](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Dr
 | Occupied | Expired | [B14](https://theory-parking.web.app/?space=B14) needs a review. |
 | Occupied | Missing | [B07](https://theory-parking.web.app/?space=B07) has no matching session. |
 
-Marking a space reviewed changes the staff queue while leaving the sensor reading alone. An attendant can undo that action. The [garage model](https://github.com/raedamco/Software/blob/master/src/garage.ts) and [operations snapshot](https://github.com/raedamco/Admin-Website/blob/master/docs/operations.md) agree on 85 occupied spaces across three levels.
+Marking a space reviewed changes the queue and preserves its sensor and payment history. The [garage model](https://github.com/raedamco/Software/blob/master/src/garage.ts) and [operations snapshot](https://github.com/raedamco/Admin-Website/blob/master/docs/operations.md) agree on 85 occupied spaces across three levels.
 
 ## Where the demos connect
 
-The public sites start from matching fictional examples. They run independently. The accelerated native timer does not drive the fixed 2:18 PM console clock. The sensor film uses a separate bench fixture, stall 260. Live integrations, operator identity, payment settlement and deployment to a garage are outside this reconstruction.
+The public sites use matching fictional examples and run independently. The accelerated driver timer does not change the fixed 2:18 PM console clock. Adjusting a threshold assumption in the lab does not reconfigure a board or alter the parking dashboard. Payment settlement, live enforcement and deployment to a garage are outside this reconstruction.

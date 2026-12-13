@@ -19,11 +19,21 @@ Run the desired project from the parent directory. Use separate terminals to run
 
 | Command | Result |
 | --- | --- |
-| `npm --prefix Front-Facing-Website start` | Tour at [127.0.0.1:4180](http://127.0.0.1:4180/) |
+| `npm --prefix Front-Facing-Website start` | [Tour](http://127.0.0.1:4180/) and [sensor lab](http://127.0.0.1:4180/lab/) on port 4180 |
 | `npm --prefix Software run dev` | Console at the local URL printed by Vite |
 | `npm --prefix Admin-Website start` | Operations at [127.0.0.1:4181](http://127.0.0.1:4181/) |
 
 Navigation between projects uses the public demo URLs. Each local project also works directly. Use the printed address to stay on a local instance.
+
+### Try the calculator
+
+From the [local lab](http://127.0.0.1:4180/lab/), choose an input and change the time between scans. Reset to restore the worked example in the [model notes](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md). The browser runs all calculations locally.
+
+To run just the calculator checks after installing the dependencies above, use the following command from the parent directory.
+
+```sh
+npm --prefix Front-Facing-Website test -- tests/lab.spec.js
+```
 
 ## The driver
 
@@ -52,11 +62,33 @@ node Server/demo.js
 
 The receiver starts on loopback. You should see open, occupied, occupied and open. The [bench guide](https://github.com/raedamco/Firmware/blob/master/docs/bench.md) covers PlatformIO profiles, an isolated database emulator, radio settings and troubleshooting.
 
+### Compile a sketch without a sensor
+
+From the Firmware checkout with Arduino CLI installed, compile the replay for an Uno.
+
+```sh
+arduino-cli core update-index
+arduino-cli core install arduino:avr@1.8.8
+arduino-cli compile --fqbn arduino:avr:uno --library . examples/Replay
+```
+
+This command compiles the sketch and leaves the board untouched. The [Arduino guide](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) includes IDE setup, serial output, light calibration and examples for each sensor. Use the [board matrix](https://github.com/raedamco/Firmware/blob/master/docs/boards.md) to choose a target or try the Uno simulator.
+
+### Replay a filtered state over serial
+
+Start the local receiver with `npm --prefix Server start`. In a second terminal in the Firmware checkout, send two sample lines through the bridge.
+
+```sh
+printf 'R1,260,LIGHT,OPEN\nR1,260,LIGHT,OCCUPIED\n' | node Server/serial.js
+```
+
+Look for open, occupied and finally unknown. Closing the input signals a disconnect. The bridge also reports unknown after five seconds of silence on an established stream. This path carries the sketch’s filtered state, so there is no echo time to convert. Stop the local receiver with Ctrl+C.
+
 ## Public release boundaries
 
 | Repository | Static directory | Audience |
 | --- | --- | --- |
-| Front-Facing-Website | `public/` | Product tour |
+| Front-Facing-Website | `public/` | Product tour and sensor lab |
 | Software | `dist/` after `npm run build` | Enforcement demo |
 | Admin-Website | `public/` | Operations demo |
 

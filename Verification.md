@@ -8,13 +8,27 @@ The first check is simple. Open [level two](https://theory-parking.web.app/?leve
 
 | Component | What the tests exercise | Workflow |
 | --- | --- | --- |
-| Product tour | Five playable films, screenshots, keyboard navigation, deep links, phone and desktop layouts | [Browser tests](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml) |
+| Product tour | Film playback, screenshots, keyboard navigation, deep links, phone and desktop layouts | [Browser tests](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml) |
+| Sensor lab | Exhaustive short sequences, measurement boundaries, probability bounds, deadline timing, keyboard operation and reset | [Calculator checks](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/lab.spec.js) |
 | Enforcement | Status, time labels, queue, focus recovery, filters, layout and access to the selected space | [Console checks](https://github.com/raedamco/Software/actions/workflows/check.yml) |
 | Operations | Garage and level changes, occupancy totals, sensor replacement, CSV contents and reset | [Dashboard checks](https://github.com/raedamco/Admin-Website/actions/workflows/check.yml) |
 | Driver and API | Native builds, visit persistence, time and money, emulated authentication, session isolation and simultaneous checkout | [Driver and services](https://github.com/raedamco/Apps/actions/workflows/checks.yml) |
-| Sensor and receiver | C++ packet encoding, UDP reception, Firestore emulator replay, event handlers and three ESP32 build profiles | [Sensor checks](https://github.com/raedamco/Firmware/actions/workflows/verify.yml) |
+| Arduino | Portable classifier, sketch builds, simulated GPIO, analog input and serial output | [Board matrix and results](https://github.com/raedamco/Firmware/blob/master/docs/boards.md) |
+| Receiver and ESP32 | Packet encoding, serial bridge, UDP reception, Firestore emulator replay, event handlers and radio builds | [Sensor checks](https://github.com/raedamco/Firmware/actions/workflows/verify.yml) |
 
-## A second check in operations
+## Check the timing calculation
+
+1. Reset the [sensor lab](https://raedam-front-facing-website.web.app/lab/). The ultrasonic example requires three consecutive votes. At 250 ms per scan the ideal delay spans 500–750 ms. The first scan waits anywhere from zero to one interval.
+2. Keep the 1.5 s deadline and change only the interval to 750 ms. The earliest possible third vote lands at 1.5 s. With a uniformly distributed arrival time, the chance of arriving exactly on the first scan is zero. The calculator reports a 100% miss by the deadline.
+3. Reset and compare the light sensor with the paired input. Matching readings can reduce false confirmations. Disagreement also creates invalid readings, which can leave the space unknown.
+
+The [model notes](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) give the assumed noise and loss rates, explain why repeated errors can persist and distinguish a missed arrival from a false indication during an entire hour. These numbers describe the selected scenario. Field calibration would require timed observations with independent labels.
+
+## Follow a failure through the firmware
+
+Run the [Replay sketch](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) and watch the serial monitor. Three consecutive missing echoes after a confirmed occupied state should produce occupied, occupied, then unknown. Three clear echoes should restore open. [Provisioning](Provisioning) also shows how to send a state through the receiver without a board.
+
+## Check operations
 
 [![Comparing levels and servicing a sensor](https://raw.githubusercontent.com/raedamco/Admin-Website/master/docs/admin.gif)](https://raedam-front-facing-website.web.app/media/admin.mp4)
 
@@ -22,4 +36,4 @@ In [operations](https://raedam-internal.web.app/), start at Riverplace. Filter f
 
 ## Limits
 
-The visitor experience uses sample data. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.
+The [film](https://raedam-front-facing-website.web.app/media/raedam.mp4) combines Phantom VIII photographs with recordings of the calculator and applications. The screens use sample data. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.
