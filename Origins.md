@@ -2,9 +2,17 @@
 
 ![The original project’s Portland panorama](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/public/media/portland.webp)
 
-Omar Waked was a student at Portland State when a long search for parking nearly cost him a chemistry final. The problem led to Raedam. Its aim was to give a driver usable directions to an open space and connect that visit to a parking session.
+## A note from Omar Waked, co-founder and CEO
 
-[Portland State’s coverage of the Cube program](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) describes Omar presenting the sensor concept. [A February 2021 interview](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/) identifies him as co-founder and CEO and describes the hardware and iOS work underway at the time.
+I missed my chemistry final at Portland State after spending over an hour looking for parking. I wanted to know exactly where to find an open space before I drove up another ramp.
+
+In 2018, I started recruiting students who shared that frustration and brought different skills to the problem. I secured resources and led the team as we built the sensor, driver app and garage software. I brought in Sean Krivonogoff as co-founder and COO to keep the day-to-day work moving and help develop our marketing materials.
+
+We piloted Raedam with Portland State’s transportation staff. I worked with manufacturers to see how we could simplify assembly and lower the unit cost of larger production runs. I also worked with PSU’s Center for Entrepreneurship to raise the profile of other student founders on campus.
+
+[Read my 2021 retrospective](https://omarwaked.com/writing/why-raedam-failed)
+
+## The original team
 
 | Original team | Role |
 | --- | --- |
@@ -18,6 +26,16 @@ Omar Waked was a student at Portland State when a long search for parking nearly
 | Ryan Szto | Mechanical Engineer |
 | Austin McKee | Software Engineer |
 | Ryan Dean Kirkpatrick | Software Engineer |
+
+## Coverage
+
+- [Inno Under 25: Omar Waked, Raedam](https://www.bizjournals.com/portland/inno/stories/profiles/2021/09/29/inno-spotlight-omar-waked-raedam.html) · Portland Business Journal · Sep 29, 2021
+- [The Cube: Fostering Student Innovation](https://www.pdx.edu/entrepreneurship/news/cube-fostering-student-innovation-archive) · PSU Center for Entrepreneurship · Jul 19, 2021
+- [Student entrepreneur creates app to make parking easier](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/) · Inside Portland State · Feb 24, 2021
+- [The Cube Program Provides Launchpad for Student-Entrepreneurs](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs) · Portland State University · Dec 1, 2020
+- [Meet 2020 Cleantech Challenge Innovators](https://web.archive.org/web/20210411110229/https://www.pdx.edu/cleantech-challenge/news/meet-2020-cleantech-challenge-innovators) · PSU Cleantech Challenge · Oct 27, 2020
+
+[TiE Oregon’s university program](https://oregon.tie.org/wp-content/uploads/2024/04/TiE-U-Webpage-2.pdf) also lists Omar Waked and Sean Krivonogoff as the 2020 Oregon team.
 
 ## The reconstruction
 
