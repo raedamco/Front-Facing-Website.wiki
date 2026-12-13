@@ -53,9 +53,9 @@ Successive observations with the same state and source can extend an interval. T
 
 [![A driver compares garages, selects Level 2 and B12, starts parking and gets a receipt](https://raw.githubusercontent.com/raedamco/Apps/master/docs/driver.gif)](https://raedam-front-facing-website.web.app/media/driver.mp4)
 
-The SwiftUI finder sorts three sample garages by price or walking time. Riverplace starts with 6, 11 and 19 openings on its three levels. The driver selects B12 by the stairs on [the 40-space floor plan](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/GaragePlan.swift). Starting the meter leaves 10 spaces open on Level 2 and 35 in the garage. Ending the visit restores availability in the app.
+The SwiftUI finder shows walking times and available spaces at three sample garages near Portland State University. Riverplace has the shortest walk at four minutes. Its 36 openings are split across three levels with 6, 11 and 19 spaces available. The driver selects B12 by the stairs on [the 40-space floor plan](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/GaragePlan.swift). Starting the meter leaves 10 spaces open on Level 2 and 35 in the garage. Ending the visit restores availability in the app.
 
-The [native meter](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) derives elapsed time from a start time. At 200 cents per hour, 2,700 seconds costs 150 cents. A separate [local service](https://github.com/raedamco/Apps/tree/master/Server) tests identity, pricing and concurrent checkout with Firebase emulators.
+The [native meter](https://github.com/raedamco/Apps/blob/master/Raedam/Raedam/Driver/Visit.swift) derives elapsed time from a start time. At checkout, the sample receipt shows $1.50 for 2,700 seconds of parking. A separate [local service](https://github.com/raedamco/Apps/tree/master/Server) tests identity, pricing and concurrent checkout with Firebase emulators.
 
 ## Reconcile the two signals
 

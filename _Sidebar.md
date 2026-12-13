@@ -8,7 +8,7 @@
 
 **Try it**
 
-- [Watch Finding B12 (1:13)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
+- [Watch Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 - [Try the sensor lab](https://raedam-front-facing-website.web.app/lab/)
 - [Find B12](https://theory-parking.web.app/?space=B12)
 - [Inspect B14](https://theory-parking.web.app/?space=B14)

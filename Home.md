@@ -1,21 +1,23 @@
 # Raedam · Parking, space by space
 
-**The closest garage costs $3.50 an hour. Would you walk four more minutes to pay $2?** Raedam was a Portland startup that wanted drivers to make that choice before heading out and know where to park when they arrived.
+**Omar Waked nearly missed his chemistry final at Portland State University.** A 30-minute search for parking left him late for the exam. He founded Raedam so drivers could see which garage had room and where to park inside it before leaving home.
 
 [**Explore the project**](https://raedam-front-facing-website.web.app/) · [Try the sensor lab](https://raedam-front-facing-website.web.app/lab/) · [Open enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/)
 
 [![Finding B12, an iPhone parking visit and the view from the garage office](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch Finding B12 (1:13)](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
+**[Watch Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-On the way to a meeting at Portland State, a driver chooses Riverplace Garage and finds B12 by the stairs. Level 2 has 11 open spaces. Starting the meter leaves 10. The office sees a paid session for B12 and four other spaces to review. After 45 minutes, the driver gets a $1.50 receipt.
+The film reimagines the trip to the chemistry final. A student checks open spaces and walking times. Riverplace Garage has 36 openings and the shortest walk to campus at four minutes. On Level 2, the student finds B12 by the stairs.
+
+Starting the meter takes Level 2 from 11 open spaces to 10. The garage office sees a paid session for B12 and four other spaces to review. At checkout, the app shows a $1.50 receipt for 45 simulated minutes of parking.
 
 The film pairs [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the SwiftUI app in iOS Simulator and the staff dashboards. The demos run independently with fictional records. The sensor lab is a separate interactive experiment.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
 | [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![Occupancy across three floors](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) |
-| **[Park](https://github.com/raedamco/Apps)** · Compare prices, choose a level and start the meter. | **[Maintain](https://github.com/raedamco/Admin-Website)** · Compare levels and check battery health. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. |
+| **[Park](https://github.com/raedamco/Apps)** · Check walking times and open spaces, then start the meter. | **[Maintain](https://github.com/raedamco/Admin-Website)** · Compare levels and check battery health. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. |
 
 ## Try two experiments
 

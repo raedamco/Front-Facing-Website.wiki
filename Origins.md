@@ -4,7 +4,7 @@
 
 ## A note from Omar Waked, co-founder and CEO
 
-During my first year at Portland State, I spent [half an hour searching for parking](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs). I arrived late and [nearly missed my chemistry final](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). I wanted to know exactly where to find an open space before I drove up another ramp.
+During my first year at Portland State University, I spent [half an hour searching for parking](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs). I arrived late and [nearly missed my chemistry final](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). I wanted to know exactly where to find an open space before I drove up another ramp.
 
 In 2018, I started recruiting students who shared that frustration and brought different skills to the problem. I secured resources and led the team as we built the sensor, driver app and garage software. I brought in Sean Krivonogoff as co-founder and COO to keep the day-to-day work moving and help develop our marketing materials.
 
@@ -39,8 +39,8 @@ We piloted Raedam with Portland State’s transportation staff. I worked with ma
 
 ## The reconstruction
 
-In [Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4), a driver compares garages before a meeting at Portland State. The driver chooses Riverplace, finds B12 by the stairs and gets a $1.50 receipt. The garage office sees when the space filled and when the session began.
+[Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4) reimagines the trip to campus with Raedam. A student heading to a chemistry final at Portland State University chooses Riverplace Garage, with 36 spaces open and a four-minute walk to campus. The student parks in B12 beside the stairs on Level 2. The garage office sees when the space filled and when the session began. At checkout, a simulated 45-minute parking session ends with a $1.50 receipt.
 
-The 73-second film combines [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the rebuilt driver app and staff dashboards. The separate [sensor lab](https://raedam-front-facing-website.web.app/lab/) lets visitors change the length of a stay, the scan interval and payment assumptions. All of these demonstrations use fictional records.
+The film combines [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the rebuilt driver app and staff dashboards. The separate [sensor lab](https://raedam-front-facing-website.web.app/lab/) lets visitors change the length of a stay, the scan interval and payment assumptions. All of these demonstrations use fictional records.
 
 The historical accounts above describe the original venture. The [Arduino sketches](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) and [failure model](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) belong to the contemporary reconstruction. [Verification](Verification) explains the evidence behind them.

@@ -48,7 +48,7 @@ swift test
 swift run DriverDemo
 ```
 
-On **Parking near Portland State**, select Riverplace Garage and then Level 2. B12 is already highlighted by the stairs. Start parking, tap **Skip 15 min** three times and end the session. The local clock continues to run between taps. Check **History** to see the selected garage, level and space.
+In the garage finder, look for the four-minute walk to Portland State University and 36 open spaces. Select Riverplace Garage and then Level 2. B12 is already highlighted by the stairs. Start parking, tap **Skip 15 min** three times and end the session. The local clock continues to run between taps. Check **History** to see the selected garage, level and space.
 
 From the Apps directory, [the service guide](https://github.com/raedamco/Apps/blob/master/Server/README.md) explains how to run the optional authentication, database and Functions tests with Node.js 24.12 or later in the 24.x series and Java 21. Use the isolated emulator project defined in the repository.
 

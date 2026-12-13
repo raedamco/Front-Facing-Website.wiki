@@ -19,7 +19,7 @@ The first check is simple. Open [level two](https://theory-parking.web.app/?leve
 
 ## Reproduce the parking visit
 
-Open the [driver app](https://github.com/raedamco/Apps) and compare **Lowest price** with **Shortest walk**. Riverplace costs $2 an hour and leaves an eight-minute walk. Campus Center costs $3.50 an hour and leaves a four-minute walk. Choose Riverplace, then Level 2 and B12.
+Open the [driver app](https://github.com/raedamco/Apps) and check the walking times and open spaces near Portland State University. Riverplace Garage has the shortest walk at four minutes and 36 spaces open. Choose Riverplace, then Level 2 and B12 by the stairs.
 
 | Step | Level 2 open | Garage open |
 | --- | ---: | ---: |
@@ -27,7 +27,7 @@ Open the [driver app](https://github.com/raedamco/Apps) and compare **Lowest pri
 | Meter running | 10 | 35 |
 | After checkout | 11 | 36 |
 
-Three taps of **Skip 15 min** add 45 minutes. At $2 an hour, that time costs $1.50. Additional seconds count toward the final price. Check the [walkthrough](https://raedam-front-facing-website.web.app/media/driver.mp4) and open History to confirm the selected garage and space.
+Three taps of **Skip 15 min** add 45 minutes to the parking clock. At checkout, exactly 45 minutes gives a $1.50 receipt. Extra seconds can change the total. Check the [walkthrough](https://raedam-front-facing-website.web.app/media/driver.mp4) and open History to confirm the selected garage and space.
 
 ## Check a ten-minute stay
 
