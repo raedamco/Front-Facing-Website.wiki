@@ -6,13 +6,15 @@
 
 [![A tour of the sensor lab, driver app, parking review and facility operations](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch the 45-second film](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md)
+**[Watch the two-minute film](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-Photographs of a Rolls-Royce Phantom VIII set the scene. The screen recordings show the sensor calculator, the running driver app and the two browser dashboards. The visits, sensor inputs and garage records are simulated.
+At 2:18 on Friday, four spaces need a check. B14’s paid hour ended at two. Is the car still there? Follow an attendant from the review queue to the garage floor, then see why marking the space reviewed leaves the occupancy count at 30.
+
+The film combines live-action footage, a [Phantom VIII photograph by Damian B Oh](https://raedam-front-facing-website.web.app/credits.txt) and captures of the rebuilt applications. The demos run independently with fictional parking sessions and sensor readings.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) | [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![A sensor health check](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) |
+| [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) | [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![Occupancy across three floors](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) |
 | **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. | **[Park](https://github.com/raedamco/Apps)** · The driver checks B12 and starts the meter at $2 an hour. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Maintain](https://github.com/raedamco/Admin-Website)** · A manager finds sensors with low batteries. |
 
 ## Try two experiments

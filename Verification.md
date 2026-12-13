@@ -8,7 +8,7 @@ The first check is simple. Open [level two](https://theory-parking.web.app/?leve
 
 | Component | What the tests exercise | Workflow |
 | --- | --- | --- |
-| Product tour | Film playback, screenshots, keyboard navigation, deep links, phone and desktop layouts | [Browser tests](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml) |
+| Product tour | Film playback, screenshots, keyboard navigation, deep links, team credits, phone and desktop layouts | [Browser tests](https://github.com/raedamco/Front-Facing-Website/actions/workflows/check.yml) |
 | Sensor lab | Exhaustive short sequences, measurement boundaries, probability bounds, deadline timing, keyboard operation and reset | [Calculator checks](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/lab.spec.js) |
 | Enforcement | Status, time labels, queue, focus recovery, filters, layout and access to the selected space | [Console checks](https://github.com/raedamco/Software/actions/workflows/check.yml) |
 | Operations | Garage and level changes, occupancy totals, sensor replacement, CSV contents and reset | [Dashboard checks](https://github.com/raedamco/Admin-Website/actions/workflows/check.yml) |
@@ -36,4 +36,4 @@ In [operations](https://raedam-internal.web.app/), start at Riverplace. Filter f
 
 ## Limits
 
-The [film](https://raedam-front-facing-website.web.app/media/raedam.mp4) combines Phantom VIII photographs with recordings of the calculator and applications. The screens use sample data. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.
+The [film](https://raedam-front-facing-website.web.app/media/raedam.mp4) combines [licensed footage and a Phantom VIII photograph](https://raedam-front-facing-website.web.app/credits.txt) with captures of the calculator and applications. The screens use sample data. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.
