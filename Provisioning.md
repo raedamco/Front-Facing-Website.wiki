@@ -25,9 +25,11 @@ Run the desired project from the parent directory. Use separate terminals to run
 
 Navigation between projects uses the public demo URLs. Each local project also works directly. Use the printed address to stay on a local instance.
 
-### Try the calculator
+### Try the two lab experiments
 
-From the [local lab](http://127.0.0.1:4180/lab/), choose an input and change the time between scans. Reset to restore the worked example in the [model notes](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md). The browser runs all calculations locally.
+Open the [local lab](http://127.0.0.1:4180/lab/) and choose **Quick stop**. Leave **Matching scans** at three. Compare one-minute and five-minute intervals for the ten-minute visit. Change the rate and the unpaid share to see how a delay affects the estimate.
+
+Jump to [sensor accuracy](http://127.0.0.1:4180/lab/#technical) to change the input, deadline or noise assumptions. The [model notes](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) cover the reasoning. The browser performs both calculations locally with separate controls.
 
 To run just the calculator checks after installing the dependencies above, use the following command from the parent directory.
 
@@ -45,6 +47,8 @@ cd Apps
 swift test
 swift run DriverDemo
 ```
+
+On **Parking near Portland State**, select Riverplace Garage and then Level 2. B12 is already highlighted by the stairs. Start parking, tap **Skip 15 min** three times and end the session. The local clock continues to run between taps. Check **History** to see the selected garage, level and space.
 
 From the Apps directory, [the service guide](https://github.com/raedamco/Apps/blob/master/Server/README.md) explains how to run the optional authentication, database and Functions tests with Node.js 24.12 or later in the 24.x series and Java 21. Use the isolated emulator project defined in the repository.
 

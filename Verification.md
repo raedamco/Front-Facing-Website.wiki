@@ -12,13 +12,32 @@ The first check is simple. Open [level two](https://theory-parking.web.app/?leve
 | Sensor lab | Exhaustive short sequences, measurement boundaries, probability bounds, deadline timing, keyboard operation and reset | [Calculator checks](https://github.com/raedamco/Front-Facing-Website/blob/main/tests/lab.spec.js) |
 | Enforcement | Status, time labels, queue, focus recovery, filters, layout and access to the selected space | [Console checks](https://github.com/raedamco/Software/actions/workflows/check.yml) |
 | Operations | Garage and level changes, occupancy totals, sensor replacement, CSV contents and reset | [Dashboard checks](https://github.com/raedamco/Admin-Website/actions/workflows/check.yml) |
-| Driver and API | Native builds, visit persistence, time and money, emulated authentication, session isolation and simultaneous checkout | [Driver and services](https://github.com/raedamco/Apps/actions/workflows/checks.yml) |
+| Driver and API | Native builds, garage selection, floor counts, saved visits, time and money, emulated authentication, session isolation and simultaneous checkout | [Driver and services](https://github.com/raedamco/Apps/actions/workflows/checks.yml) |
 | Arduino | Portable classifier, sketch builds, simulated GPIO, analog input and serial output | [Board matrix and results](https://github.com/raedamco/Firmware/blob/master/docs/boards.md) |
 | Receiver and ESP32 | Packet encoding, serial bridge, UDP reception, Firestore emulator replay, event handlers and radio builds | [Sensor checks](https://github.com/raedamco/Firmware/actions/workflows/verify.yml) |
 
-## Check the timing calculation
+## Reproduce the parking visit
 
-1. Reset the [sensor lab](https://raedam-front-facing-website.web.app/lab/). The ultrasonic example requires three consecutive votes. At 250 ms per scan the ideal delay spans 500–750 ms. The first scan waits anywhere from zero to one interval.
+Open the [driver app](https://github.com/raedamco/Apps) and compare **Lowest price** with **Shortest walk**. Riverplace costs $2 an hour and leaves an eight-minute walk. Campus Center costs $3.50 an hour and leaves a four-minute walk. Choose Riverplace, then Level 2 and B12.
+
+| Step | Level 2 open | Garage open |
+| --- | ---: | ---: |
+| Before parking | 11 | 36 |
+| Meter running | 10 | 35 |
+| After checkout | 11 | 36 |
+
+Three taps of **Skip 15 min** add 45 minutes. At $2 an hour, that time costs $1.50. Additional seconds count toward the final price. Check the [walkthrough](https://raedam-front-facing-website.web.app/media/driver.mp4) and open History to confirm the selected garage and space.
+
+## Check a ten-minute stay
+
+1. Open the [sensor lab](https://raedam-front-facing-website.web.app/lab/). Choose **Quick stop**, three matching scans, 100 visits a day, $2 an hour and an unpaid share of 20%.
+2. With a one-minute interval, ideal readings confirm each visit in two to three minutes. The average delay is 2½ minutes. Across 100 visits, that puts $8.33 of time before confirmation. An assumed 20% unpaid share gives $1.67 of potential missed revenue.
+3. At five-minute intervals, the third scan would take ten to fifteen minutes. The model misses a ten-minute stay for almost every arrival time. The same inputs give $33.33 of exposure and $6.67 of estimated missed revenue.
+4. Set the unpaid share to zero. The missed revenue estimate should fall to zero even though the delay is unchanged.
+
+## Check the short response deadline
+
+1. Reset the separate [accuracy experiment](https://raedam-front-facing-website.web.app/lab/#technical). The ultrasonic example requires three consecutive votes. At 250 ms per scan the ideal delay spans 500–750 ms. The first scan waits anywhere from zero to one interval.
 2. Keep the 1.5 s deadline and change only the interval to 750 ms. The earliest possible third vote lands at 1.5 s. With a uniformly distributed arrival time, the chance of arriving exactly on the first scan is zero. The calculator reports a 100% miss by the deadline.
 3. Reset and compare the light sensor with the paired input. Matching readings can reduce false confirmations. Disagreement also creates invalid readings, which can leave the space unknown.
 
@@ -36,4 +55,4 @@ In [operations](https://raedam-internal.web.app/), start at Riverplace. Filter f
 
 ## Limits
 
-The [film](https://raedam-front-facing-website.web.app/media/raedam.mp4) combines [licensed footage and a Phantom VIII photograph](https://raedam-front-facing-website.web.app/credits.txt) with captures of the calculator and applications. The screens use sample data. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.
+The [film](https://raedam-front-facing-website.web.app/media/raedam.mp4) combines [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the driver app and staff dashboards. These apps use independent simulated records. A smaller review queue could reduce routine work, though the demo cannot measure staff cost savings. A successful build cannot establish real-world sensor accuracy, garage radio coverage, device battery life, payment settlement or notification delivery. Testing on actual boards and in a garage remains separate work.

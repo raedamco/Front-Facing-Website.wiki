@@ -1,10 +1,10 @@
 # The Portland project
 
-![The original project’s Portland panorama](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/public/media/portland.webp)
+[![Portland and Mount Hood seen from Pittock Mansion, by Truflip99](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/public/media/portland.webp)](https://raedam-front-facing-website.web.app/credits.txt)
 
 ## A note from Omar Waked, co-founder and CEO
 
-I missed my chemistry final at Portland State after spending over an hour looking for parking. I wanted to know exactly where to find an open space before I drove up another ramp.
+During my first year at Portland State, I spent [half an hour searching for parking](https://www.pdx.edu/news/cube-program-provides-launchpad-student-entrepreneurs). I arrived late and [nearly missed my chemistry final](https://insideportlandstate.pdx.edu/2021/02/24/portland-state-student-entrepreneur-creates-app-to-make-parking-easier/). I wanted to know exactly where to find an open space before I drove up another ramp.
 
 In 2018, I started recruiting students who shared that frustration and brought different skills to the problem. I secured resources and led the team as we built the sensor, driver app and garage software. I brought in Sean Krivonogoff as co-founder and COO to keep the day-to-day work moving and help develop our marketing materials.
 
@@ -20,7 +20,7 @@ We piloted Raedam with Portland State’s transportation staff. I worked with ma
 | Sean Krivonogoff | Co-founder & COO |
 | Aaron Price | Electrical Engineer |
 | Anthony Bruno | Electrical Engineer |
-| Ciera Maiava | Electrical Engineer |
+| Ciera Maiava | Hardware Engineer |
 | Dharshanika Selvakumar | Electrical Engineer |
 | Miles Breslin | Hardware Engineer |
 | Ryan Szto | Mechanical Engineer |
@@ -39,6 +39,8 @@ We piloted Raedam with Portland State’s transportation staff. I worked with ma
 
 ## The reconstruction
 
-In the [two-minute film](https://raedam-front-facing-website.web.app/media/raedam.mp4), an attendant checks whether a car is still in B14 after its paid hour ends. The film pairs live-action footage with the rebuilt [sensor lab](https://raedam-front-facing-website.web.app/lab/), driver app and staff dashboards. The example garage, sessions and readings are fictional. A [photograph by Damian B Oh](https://raedam-front-facing-website.web.app/credits.txt) illustrates the difference between a return from the floor and one from a roof.
+In [Finding B12](https://raedam-front-facing-website.web.app/media/raedam.mp4), a driver compares garages before a meeting at Portland State. The driver chooses Riverplace, finds B12 by the stairs and gets a $1.50 receipt. The garage office sees when the space filled and when the session began.
+
+The 73-second film combines [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the rebuilt driver app and staff dashboards. The separate [sensor lab](https://raedam-front-facing-website.web.app/lab/) lets visitors change the length of a stay, the scan interval and payment assumptions. All of these demonstrations use fictional records.
 
 The historical accounts above describe the original venture. The [Arduino sketches](https://github.com/raedamco/Firmware/blob/master/docs/arduino.md) and [failure model](https://github.com/raedamco/Firmware/blob/master/docs/sensor-model.md) belong to the contemporary reconstruction. [Verification](Verification) explains the evidence behind them.

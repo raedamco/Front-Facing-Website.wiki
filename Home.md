@@ -1,25 +1,25 @@
 # Raedam · Parking, space by space
 
-**A garage has ten open spaces. Which ten?** Raedam was a Portland startup building a way to answer that question. A sensor could report whether a car was present, a driver could start a parking session, and garage staff could see where those two records disagreed.
+**The closest garage costs $3.50 an hour. Would you walk four more minutes to pay $2?** Raedam was a Portland startup that wanted drivers to make that choice before heading out and know where to park when they arrived.
 
 [**Explore the project**](https://raedam-front-facing-website.web.app/) · [Try the sensor lab](https://raedam-front-facing-website.web.app/lab/) · [Open enforcement](https://theory-parking.web.app/) · [Open operations](https://raedam-internal.web.app/)
 
-[![A tour of the sensor lab, driver app, parking review and facility operations](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
+[![Finding B12, an iPhone parking visit and the view from the garage office](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/raedam.gif)](https://raedam-front-facing-website.web.app/media/raedam.mp4)
 
-**[Watch the two-minute film](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
+**[Watch Finding B12 (1:13)](https://raedam-front-facing-website.web.app/media/raedam.mp4)** · [Read the walkthrough](https://github.com/raedamco/Front-Facing-Website/blob/main/docs/tour.md) · [Captions](https://raedam-front-facing-website.web.app/media/raedam.srt)
 
-At 2:18 on Friday, four spaces need a check. B14’s paid hour ended at two. Is the car still there? Follow an attendant from the review queue to the garage floor, then see why marking the space reviewed leaves the occupancy count at 30.
+On the way to a meeting at Portland State, a driver chooses Riverplace Garage and finds B12 by the stairs. Level 2 has 11 open spaces. Starting the meter leaves 10. The office sees a paid session for B12 and four other spaces to review. After 45 minutes, the driver gets a $1.50 receipt.
 
-The film combines live-action footage, a [Phantom VIII photograph by Damian B Oh](https://raedam-front-facing-website.web.app/credits.txt) and captures of the rebuilt applications. The demos run independently with fictional parking sessions and sensor readings.
+The film pairs [licensed footage](https://raedam-front-facing-website.web.app/credits.txt) with recordings of the SwiftUI app in iOS Simulator and the staff dashboards. The demos run independently with fictional records. The sensor lab is a separate interactive experiment.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) | [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![Occupancy across three floors](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) |
-| **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. | **[Park](https://github.com/raedamco/Apps)** · The driver checks B12 and starts the meter at $2 an hour. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Maintain](https://github.com/raedamco/Admin-Website)** · A manager finds sensors with low batteries. |
+| [![B12 in the driver app](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/driver.webp)](https://raedam-front-facing-website.web.app/media/driver.mp4) | [![Occupancy across three floors](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/admin.webp)](https://raedam-front-facing-website.web.app/media/admin.mp4) | [![A console review](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/enforcement.webp)](https://raedam-front-facing-website.web.app/media/enforcement.mp4) | [![Sensor walkthrough](https://raw.githubusercontent.com/raedamco/Front-Facing-Website/main/docs/sensor.webp)](https://raedam-front-facing-website.web.app/media/sensor.mp4) |
+| **[Park](https://github.com/raedamco/Apps)** · Compare prices, choose a level and start the meter. | **[Maintain](https://github.com/raedamco/Admin-Website)** · Compare levels and check battery health. | **[Review](https://github.com/raedamco/Software)** · A nearby session expires while a space remains occupied. | **[Sense](https://raedam-front-facing-website.web.app/lab/)** · Change the scan interval and see how quickly a reading can be confirmed. |
 
 ## Try two experiments
 
-**Change the scan interval.** Open the [sensor lab](https://raedam-front-facing-website.web.app/lab/) and leave the deadline at 1.5 seconds. Change the interval from 250 ms to 750 ms. The third scan can no longer reliably fit in the window. Try the light sensor and paired inputs to see how changing the signal changes the estimated risk.
+**Try a ten-minute visit.** Choose **Quick stop** in the [sensor lab](https://raedam-front-facing-website.web.app/lab/) with three matching scans. A one-minute interval confirms occupancy in two to three minutes with ideal readings. With five minutes between scans, the third reading can arrive too late. Change the rate and unpaid share to see the potential revenue effect.
 
 **Check the floor.** Compare [B12](https://theory-parking.web.app/?space=B12), where the driver has time left, with [B14](https://theory-parking.web.app/?space=B14), where the session expired 18 minutes ago. Mark B14 reviewed. The queue gets shorter and the occupancy stays the same. No action charges a card or issues a citation.
 
